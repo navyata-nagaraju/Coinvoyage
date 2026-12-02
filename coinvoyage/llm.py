@@ -13,6 +13,7 @@ import base64
 import json
 import os
 import re
+import time
 from typing import Any, Optional
 
 import requests
@@ -35,15 +36,28 @@ class GeminiClient:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY", "")
         self.model = model or os.getenv("GEMINI_MODEL", "gemini-flash-latest")
         self.timeout = timeout
+        backups = os.getenv("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash-lite")
+        self.fallback_models = [m.strip() for m in backups.split(",") if m.strip()]
         if not self.api_key:
             raise RuntimeError("Set GEMINI_API_KEY in your .env file to use the AI features.")
 
     def _post(self, body: dict) -> dict:
-        r = requests.post(API_URL.format(model=self.model), json=body, timeout=self.timeout,
-                          headers={"x-goog-api-key": self.api_key})
-        if not r.ok:
-            raise RuntimeError(f"Gemini API error {r.status_code}: {r.text[:300]}")
-        return r.json()
+        """Send one request. Busy (503) and rate-limit (429) answers are retried with
+        a growing wait, then the backup model is tried, before giving up."""
+        models = [self.model] + [m for m in self.fallback_models if m != self.model]
+        last = ""
+        for model in models:
+            for wait in (0, 2, 5):
+                if wait:
+                    time.sleep(wait)
+                r = requests.post(API_URL.format(model=model), json=body, timeout=self.timeout,
+                                  headers={"x-goog-api-key": self.api_key})
+                if r.ok:
+                    return r.json()
+                last = f"Gemini API error {r.status_code} ({model}): {r.text[:300]}"
+                if r.status_code not in (429, 500, 503):
+                    raise RuntimeError(last)
+        raise RuntimeError(last)
 
     @staticmethod
     def _parts(resp: dict) -> list[dict]:
