@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "Superdrug",
+ "date": "2026-09-02",
+ "currency": "GBP",
+ "total": 17.85,
+ "hard": "tilted"
+}

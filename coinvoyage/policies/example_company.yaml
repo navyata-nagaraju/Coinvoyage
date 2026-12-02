@@ -1,0 +1,21 @@
+# An example expense policy for a small company.
+# Copy this file and change the numbers to match your own policy.
+name: Example Ltd expense policy
+currency: GBP
+receipt_required_over: 10          # claims above this need a receipt
+manager_approval_over: 250         # claims above this go to a manager
+submit_within_days: 30             # claims older than this are late
+limits:                            # maximum per single claim, by category
+  Eating out: 25
+  Travel: 200
+  Transport: 80
+  Study & stationery: 50
+  Subscriptions: 30
+not_allowed:                       # words that are never claimable
+  - alcohol
+  - wine
+  - beer
+  - parking fine
+  - personal
+  - gift card
+weekend_needs_reason: true         # weekend claims need a description

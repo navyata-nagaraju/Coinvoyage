@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "Sainsbury's",
+ "date": "2026-10-21",
+ "currency": "GBP",
+ "total": 11.05,
+ "hard": "blurry"
+}

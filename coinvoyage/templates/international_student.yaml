@@ -1,0 +1,20 @@
+name: International student
+description: Studying abroad and paying for things in two currencies.
+local_currency: GBP
+home_currency: INR
+merchant_files: [merchants_uk.yaml, merchants_india.yaml]
+categories: [Groceries, Eating out, Rent, Bills & utilities, Laundry, Household, Personal care, Health,
+             Phone & internet, Transport, Subscriptions, Study & stationery, Clothing, Entertainment,
+             Travel, Gifts, Others, Visa & immigration, Tuition, Flights, Deposits, Settling in, Electronics]
+budgets:              # monthly, in the local currency. Edit freely in Settings.
+  Groceries: 200
+  Eating out: 60
+  Laundry: 20
+  Household: 20
+  Personal care: 25
+  Phone & internet: 15
+  Transport: 50
+  Subscriptions: 30
+  Study & stationery: 25
+  Clothing: 40
+  Entertainment: 40

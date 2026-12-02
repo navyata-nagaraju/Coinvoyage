@@ -1,0 +1,8 @@
+flask>=3.0
+requests>=2.31
+pyyaml>=6.0
+openpyxl>=3.1
+python-dateutil>=2.8
+python-dotenv>=1.0
+pillow>=10.0      # only for making the test receipts in eval/
+pytest>=8.0       # only for running the tests

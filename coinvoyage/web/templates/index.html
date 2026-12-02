@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coinvoyage</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><img src="/static/logo.svg" alt=""><span>Coinvoyage</span></div>
+  <nav id="nav">
+    <a data-page="overview" class="active">Overview</a>
+    <a data-page="add">Add</a>
+    <a data-page="review">Review <b id="reviewBadge" class="badge" hidden></b></a>
+    <a data-page="expenses">Expenses</a>
+    <a data-page="payments">Payments due</a>
+    <a data-page="friends">Friends</a>
+    <a data-page="transfers">Transfers</a>
+    <a data-page="import">Import</a>
+    <a data-page="company">Company mode</a>
+    <a data-page="settings">Settings</a>
+  </nav>
+  <p class="side-foot" id="aiStatus"></p>
+</aside>
+
+<main>
+  <!-- OVERVIEW -->
+  <section id="overview" class="page active">
+    <header class="page-head">
+      <div><h1>Overview</h1><p class="muted" id="ovSub"></p></div>
+      <input type="month" id="ovMonth">
+    </header>
+    <div class="stats">
+      <div class="stat"><span>Everyday spending</span><strong id="stEveryday">–</strong><small id="stBudget"></small></div>
+      <div class="stat"><span>One-off costs this month</span><strong id="stOneOff">–</strong><small>Visa, tuition, flights, deposits</small></div>
+      <div class="stat"><span>Money lasts until</span><strong id="stRunway">–</strong><small id="stRunwayNote"></small></div>
+      <div class="stat"><span>To review</span><strong id="stReview">–</strong><small><a data-goto="review">Open review list</a></small></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Budget this month</h2><div id="budgetBars"></div></div>
+      <div class="card"><h2>Last six months</h2><div id="historyChart"></div>
+        <p class="legend"><i class="sw everyday"></i>Everyday <i class="sw oneoff"></i>One-off</p></div>
+      <div class="card"><h2>Coming up</h2><ul id="ovUpcoming" class="list"></ul></div>
+      <div class="card"><h2>Friends</h2><ul id="ovFriends" class="list"></ul></div>
+    </div>
+  </section>
+
+  <!-- ADD -->
+  <section id="add" class="page">
+    <header class="page-head"><div><h1>Add</h1><p class="muted">Drop a receipt, a bill, a bank statement or a tenancy agreement. Or just tell Coinvoyage what happened.</p></div></header>
+    <div class="grid2">
+      <div class="card">
+        <h2>Upload a document</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="docFile" accept="image/*,.pdf,.csv,.xlsx" hidden>
+          <strong>Choose or drop a file</strong>
+          <span class="muted">Receipt photo, PDF bill, bank statement CSV, payment schedule</span>
+        </label>
+        <div id="docResult"></div>
+      </div>
+      <div class="card">
+        <h2>Tell Coinvoyage</h2>
+        <div id="chatLog" class="chat"></div>
+        <form id="chatForm" class="row">
+          <input id="chatInput" placeholder="e.g. Paid £30 at Aldi for me and Sam, split it" autocomplete="off">
+          <button>Send</button>
+        </form>
+        <p class="hint">Try: “Sent ₹10,00,000 home to UK yesterday, got £7,781.50, fee ₹990” or “How much did I spend on eating out in November?”</p>
+      </div>
+      <div class="card span2">
+        <h2>Add by hand</h2>
+        <form id="manualForm" class="form-grid">
+          <label>Date<input type="date" name="date" required></label>
+          <label>Shop<input name="merchant" required placeholder="Sainsbury's"></label>
+          <label>Amount<input name="amount" type="number" step="0.01" required></label>
+          <label>Currency<input name="currency" maxlength="3" placeholder="GBP"></label>
+          <label>Category<select name="category"><option value="">Detect it for me</option></select></label>
+          <label>Split with<input name="split" placeholder="Names, comma separated"></label>
+          <button>Add expense</button>
+        </form>
+        <p id="manualMsg" class="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="review" class="page">
+    <header class="page-head"><div><h1>Review</h1><p class="muted">Things the agent wasn't sure about. Your answers teach it for next time.</p></div></header>
+    <div class="card"><div id="reviewList"></div></div>
+  </section>
+
+  <!-- EXPENSES -->
+  <section id="expenses" class="page">
+    <header class="page-head"><div><h1>Expenses</h1></div>
+      <div class="row"><input type="month" id="exMonth"><a class="btn ghost" href="/api/export.xlsx">Export to Excel</a></div></header>
+    <div class="card"><table class="table" id="exTable"></table></div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section id="payments" class="page">
+    <header class="page-head"><div><h1>Payments due</h1><p class="muted">Rent, tuition and other instalments. Upload the agreement on the Add page and the dates fill in by themselves.</p></div></header>
+    <div class="card"><table class="table" id="payTable"></table></div>
+    <div class="card"><h2>Add a payment</h2>
+      <form id="payForm" class="form-grid">
+        <label>Title<input name="title" required placeholder="Rent instalment 3"></label>
+        <label>Due date<input type="date" name="due_date" required></label>
+        <label>Amount<input type="number" step="0.01" name="amount" required></label>
+        <label>Currency<input name="currency" maxlength="3" placeholder="GBP"></label>
+        <label>Category<select name="category"></select></label>
+        <button>Add payment</button>
+      </form></div>
+  </section>
+
+  <!-- FRIENDS -->
+  <section id="friends" class="page">
+    <header class="page-head"><div><h1>Friends</h1><p class="muted">Shared shopping, cabs and bills. Who owes whom, in one place.</p></div></header>
+    <div class="grid2">
+      <div class="card"><h2>Balances</h2><ul id="friendBalances" class="list"></ul></div>
+      <div class="card"><h2>Add</h2>
+        <form id="debtForm" class="form-grid one">
+          <label>Person<input name="person" required></label>
+          <label>Amount<input type="number" step="0.01" name="amount" required></label>
+          <label>Who owes?<select name="direction"><option value="they_owe">They owe me</option><option value="i_owe">I owe them</option></select></label>
+          <label>Note<input name="note" placeholder="Groceries, cab, bills"></label>
+          <button>Add</button>
+        </form></div>
+    </div>
+  </section>
+
+  <!-- TRANSFERS -->
+  <section id="transfers" class="page">
+    <header class="page-head"><div><h1>Transfers</h1><p class="muted">What each transfer between currencies really cost you, compared with the market rate on that day.</p></div></header>
+    <div class="stats"><div class="stat"><span>Total cost of all transfers</span><strong id="trTotal">–</strong><small>Worse rate plus fees</small></div></div>
+    <div class="card"><table class="table" id="trTable"></table></div>
+    <div class="card"><h2>Add a transfer</h2>
+      <form id="trForm" class="form-grid">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Sent<input type="number" step="0.01" name="sent_amount" required></label>
+        <label>Sent currency<input name="sent_currency" maxlength="3" required placeholder="INR"></label>
+        <label>Received<input type="number" step="0.01" name="received_amount" required></label>
+        <label>Received currency<input name="received_currency" maxlength="3" required placeholder="GBP"></label>
+        <label>Fees (sent currency)<input type="number" step="0.01" name="fees"></label>
+        <label>Bank or service<input name="provider"></label>
+        <button>Add transfer</button>
+      </form></div>
+  </section>
+
+  <!-- IMPORT -->
+  <section id="import" class="page">
+    <header class="page-head"><div><h1>Import a spreadsheet</h1><p class="muted">Bring in the tracker you kept by hand. Coinvoyage finds every table and you pick which ones to import.</p></div></header>
+    <div class="card">
+      <label class="drop small"><input type="file" id="xlsFile" accept=".xlsx" hidden><strong>Choose an .xlsx file</strong></label>
+      <div id="importTables"></div>
+    </div>
+  </section>
+
+  <!-- COMPANY -->
+  <section id="company" class="page">
+    <header class="page-head"><div><h1>Company mode</h1><p class="muted">Check a batch of employee expense claims against your written policy. Clear rule breaks are rejected, unclear ones go to a manager.</p></div></header>
+    <div class="card">
+      <label class="drop small"><input type="file" id="claimsFile" accept=".csv" hidden><strong>Upload claims CSV</strong>
+        <span class="muted">Columns: employee, date, merchant, amount, category, description, has_receipt. <a href="/static/example_claims.csv" download>Example file</a></span></label>
+      <div id="claimsResult"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings" class="page">
+    <header class="page-head"><div><h1>Settings</h1></div></header>
+    <div class="grid2">
+      <div class="card"><h2>Monthly budgets</h2><form id="budgetForm"><div id="budgetInputs" class="form-grid one"></div><button>Save budgets</button></form></div>
+      <div class="card"><h2>Money and dates</h2>
+        <form id="moneyForm" class="form-grid one">
+          <label>Local currency<input name="local_currency" maxlength="3"></label>
+          <label>Home currency<input name="home_currency" maxlength="3"></label>
+          <label>Money needs to last until<input type="date" name="end_date"></label>
+          <div id="accountInputs"></div>
+          <button type="button" class="ghost" id="addAccount">Add an account</button>
+          <button>Save</button>
+        </form></div>
+    </div>
+  </section>
+</main>
+
+<!-- First-run setup -->
+<dialog id="setup">
+  <form id="setupForm" method="dialog">
+    <img src="/static/logo.svg" class="setup-logo" alt="">
+    <h1>Welcome to Coinvoyage</h1>
+    <p class="muted">Your AI money agent for life between two countries. Two quick choices and you're ready.</p>
+    <h3>Which sounds most like you?</h3>
+    <div id="templateChoices" class="choices"></div>
+    <div class="form-grid">
+      <label>Currency where you live<input name="local_currency" maxlength="3" value="GBP"></label>
+      <label>Home currency<input name="home_currency" maxlength="3" value="INR"></label>
+      <label>Money needs to last until (optional)<input type="date" name="end_date"></label>
+    </div>
+    <button>Start</button>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

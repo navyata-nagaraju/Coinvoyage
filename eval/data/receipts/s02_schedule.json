@@ -1,0 +1,16 @@
+{
+ "doc_type": "payment_schedule",
+ "currency": "GBP",
+ "instalments": [
+  {
+   "title": "Tuition instalment 1",
+   "due_date": "2026-09-15",
+   "amount": 8900.0
+  },
+  {
+   "title": "Tuition instalment 2",
+   "due_date": "2027-01-15",
+   "amount": 8900.0
+  }
+ ]
+}

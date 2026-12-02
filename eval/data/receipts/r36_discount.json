@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "Croma Electronics",
+ "date": "2026-10-02",
+ "currency": "INR",
+ "total": 1410.61,
+ "hard": "discount"
+}

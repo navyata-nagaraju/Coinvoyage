@@ -1,0 +1,15 @@
+name: Moving abroad for work
+description: New job in a new country, often sending money home.
+local_currency: GBP
+home_currency: INR
+merchant_files: [merchants_uk.yaml, merchants_india.yaml]
+categories: [Groceries, Eating out, Rent, Bills & utilities, Household, Personal care, Health,
+             Phone & internet, Transport, Subscriptions, Clothing, Entertainment, Travel, Gifts, Others,
+             Visa & immigration, Flights, Deposits, Settling in, Moving costs, Electronics]
+budgets:
+  Groceries: 250
+  Eating out: 100
+  Bills & utilities: 150
+  Transport: 120
+  Subscriptions: 40
+  Entertainment: 80

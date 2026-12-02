@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "WHSmith",
+ "date": "2026-08-23",
+ "currency": "GBP",
+ "total": 12.27,
+ "hard": "none"
+}

@@ -1,0 +1,26 @@
+{
+ "doc_type": "payment_schedule",
+ "currency": "GBP",
+ "instalments": [
+  {
+   "title": "Rent instalment 1",
+   "due_date": "2026-09-05",
+   "amount": 925.0
+  },
+  {
+   "title": "Rent instalment 2",
+   "due_date": "2026-10-01",
+   "amount": 2775.0
+  },
+  {
+   "title": "Rent instalment 3",
+   "due_date": "2027-01-08",
+   "amount": 3700.0
+  },
+  {
+   "title": "Rent instalment 4",
+   "due_date": "2027-04-09",
+   "amount": 2035.0
+  }
+ ]
+}

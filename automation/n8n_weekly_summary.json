@@ -1,0 +1,111 @@
+{
+  "name": "Coinvoyage weekly summary email",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "24256e31-2135-52cb-871a-9c5ad029f178",
+      "name": "Every Monday 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $env.COINVOYAGE_URL || 'http://host.docker.internal:5000'}}/api/summary/weekly",
+        "options": {}
+      },
+      "id": "fb197161-38b9-54fb-938c-694dcb3e48bb",
+      "name": "Get weekly summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $input.first().json;\nconst cur = s.currency;\nconst fmt = (n) => `${cur} ${Number(n).toFixed(2)}`;\nconst cats = Object.entries(s.by_category).map(([c, v]) => `<tr><td>${c}</td><td align=\"right\">${fmt(v)}</td></tr>`).join('');\nconst due = s.upcoming.map((u) => `<li>${u.title}: ${u.currency} ${u.amount} on ${u.due_date} (${u.days_left} days)</li>`).join('') || '<li>Nothing due in the next two weeks</li>';\nconst owed = s.balances.map((b) => `<li>${b.summary}</li>`).join('') || '<li>Everyone is square</li>';\nconst budget = s.budget.map((b) => `<li>${b.category}: ${b.percent}% of budget used</li>`).join('');\nconst html = `<h2>Your Coinvoyage week</h2><p>${s.period}</p>\n<p><b>You spent ${fmt(s.total)}</b> this week.</p><table>${cats}</table>\n${budget ? `<h3>Budgets to watch</h3><ul>${budget}</ul>` : ''}\n<h3>Coming up</h3><ul>${due}</ul><h3>Friends</h3><ul>${owed}</ul>\n${s.to_review ? `<p>${s.to_review} items are waiting in your review list.</p>` : ''}`;\nreturn [{ json: { html, subject: `Coinvoyage: you spent ${fmt(s.total)} this week` } }];"
+      },
+      "id": "27bb4cc5-23d3-55d5-9228-9411f1f0a2fe",
+      "name": "Build email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.COINVOYAGE_EMAIL }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "b746ae56-0938-59c1-92ec-01dd2dc9a2ca",
+      "name": "Send email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 8am": {
+      "main": [
+        [
+          {
+            "node": "Get weekly summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get weekly summary": {
+      "main": [
+        [
+          {
+            "node": "Build email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build email": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

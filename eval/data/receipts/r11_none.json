@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "Wilko",
+ "date": "2026-09-28",
+ "currency": "GBP",
+ "total": 12.34,
+ "hard": "none"
+}

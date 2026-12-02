@@ -1,0 +1,20 @@
+{"message": "Paid £24.87 at Aldi today", "tools": ["add_expense"]}
+{"message": "Spent 30 pounds on groceries at Tesco for me and Sam, split it equally", "tools": ["add_expense", "record_debt"], "debt": {"person": "Sam", "amount": 15, "direction": "they_owe"}}
+{"message": "Priya paid for my cab, I owe her £8.77", "tools": ["record_debt"], "debt": {"person": "Priya", "amount": 8.77, "direction": "i_owe"}}
+{"message": "Sam paid me back everything", "tools": ["settle_up"]}
+{"message": "Sent ₹10,00,000 home to UK yesterday, got £7,781.50, bank fee ₹990", "tools": ["add_transfer"]}
+{"message": "My next rent instalment is £3,700 on 8 January", "tools": ["add_instalment"]}
+{"message": "I paid the January rent", "tools": ["mark_instalment_paid"]}
+{"message": "How much did I spend on eating out in November?", "tools": ["query_spending"]}
+{"message": "Am I over budget this month?", "tools": ["budget_status"]}
+{"message": "What payments are coming up in the next month?", "tools": ["upcoming_payments"]}
+{"message": "Who owes me money?", "tools": ["money_owed"]}
+{"message": "Set my groceries budget to £180 a month", "tools": ["set_budget"]}
+{"message": "Bought a laptop in Bangalore for ₹35,000 on 10 July", "tools": ["add_expense"]}
+{"message": "Lebara top up £10", "tools": ["add_expense"]}
+{"message": "How much have I spent at Primark?", "tools": ["query_spending"]}
+{"message": "Dinner at Nando's £36 with Kumar and Diya, they each owe me a third", "tools": ["add_expense", "record_debt", "record_debt"]}
+{"message": "Claude subscription 18 pounds on the 30th of November", "tools": ["add_expense"]}
+{"message": "I owe Chandu £8.77 for the Torquay trip snacks", "tools": ["record_debt"], "debt": {"person": "Chandu", "amount": 8.77, "direction": "i_owe"}}
+{"message": "Tuition fee second instalment £8,900 due 15 January 2027", "tools": ["add_instalment"]}
+{"message": "Paid something yesterday", "tools": []}

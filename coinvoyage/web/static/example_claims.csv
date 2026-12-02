@@ -1,0 +1,9 @@
+employee,date,merchant,amount,category,description,has_receipt
+Ana Patel,2026-11-03,Pret A Manger,9.50,Eating out,Lunch with client,yes
+Ben Okafor,2026-11-04,Nando's,41.20,Eating out,Team dinner,yes
+Ben Okafor,2026-11-04,The Crown pub,18.00,Eating out,Team beer after launch,yes
+Chloe Smith,2026-11-05,Trainline,64.30,Transport,Train to London office,yes
+Dev Rao,2026-11-06,Dell,899.00,Electronics,Monitor for new starter,yes
+Ana Patel,2026-11-08,Uber,23.10,Transport,,yes
+Eli Brown,2026-11-10,WHSmith,14.99,Study & stationery,Notebooks,no
+Chloe Smith,2026-09-20,Premier Inn,95.00,Travel,Overnight for site visit,yes

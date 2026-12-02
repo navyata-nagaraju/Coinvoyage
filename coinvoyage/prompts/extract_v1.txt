@@ -1,0 +1,3 @@
+Read this document and return the details as JSON.
+
+Return: doc_type, merchant, date, currency, total, items.

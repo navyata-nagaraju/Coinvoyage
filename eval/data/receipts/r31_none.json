@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "Costa Coffee",
+ "date": "2026-08-12",
+ "currency": "GBP",
+ "total": 20.53,
+ "hard": "none"
+}

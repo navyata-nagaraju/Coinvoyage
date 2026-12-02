@@ -1,0 +1,8 @@
+{
+ "doc_type": "receipt",
+ "merchant": "Boots",
+ "date": "2026-10-05",
+ "currency": "GBP",
+ "total": 6.34,
+ "hard": "indian_date"
+}

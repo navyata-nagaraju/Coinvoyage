@@ -1,0 +1,101 @@
+description,expected
+CARD PAYMENT TO TESCO STORES 3021 ON 03 NOV,Groceries
+ALDI 87 EXETER,Groceries
+SAINSBURYS S/MKTS,Groceries
+LIDL GB EXETER,Groceries
+ASDA SUPERSTORE,Groceries
+CO-OP GROUP FOOD 2214,Groceries
+LONDIS HEAVITREE,Groceries
+M&S FOOD EXETER,Groceries
+WAITROSE 0442,Groceries
+ICELAND FOODS,Groceries
+BIGBASKET BANGALORE,Groceries
+BLINKIT,Groceries
+KUMAR INDIAN GROCERY,Groceries
+MORRISONS PETROL,Transport
+GREGGS PLC,Eating out
+COSTA COFFEE 43021,Eating out
+STARBUCKS EXETER,Eating out
+PRET A MANGER,Eating out
+DELIVEROO.CO.UK,Eating out
+JUST EAT,Eating out
+UBER EATS,Eating out
+NANDOS EXETER,Eating out
+SQ *THE COFFEE HOUSE,Eating out
+SWIGGY,Eating out
+ZOMATO ORDER,Eating out
+MCDONALDS 1123,Eating out
+UNITE STUDENTS RENT,Rent
+IQ STUDENT ACCOMMODATION,Rent
+RENT PAYMENT TO LANDLORD,Rent
+OCTOPUS ENERGY,Bills & utilities
+SOUTH WEST WATER DD,Bills & utilities
+TV LICENCE MBP,Bills & utilities
+CIRCUIT LAUNDRY,Laundry
+LAUNDRY CARD TOP UP,Laundry
+POUNDLAND 1234,Household
+B&M RETAIL,Household
+WILKO RETAIL,Household
+DUNELM SOFT FURNISHINGS,Household
+IKEA EXETER,Household
+ARGOS LTD,Household
+HOME BARGAINS,Household
+BOOTS 1182,Personal care
+SUPERDRUG STORES,Personal care
+NYKAA FASHION,Personal care
+LUSH EXETER,Personal care
+LLOYDS PHARMACY,Health
+APOLLO PHARMACY,Health
+DENTIST EXETER,Health
+LEBARA MOBILE,Phone & internet
+GIFFGAFF TOP UP,Phone & internet
+VODAFONE LTD,Phone & internet
+JIO RECHARGE,Phone & internet
+VIRGIN MEDIA,Phone & internet
+TRAINLINE.COM,Transport
+GWR TICKET OFFICE,Transport
+STAGECOACH SOUTH WEST,Transport
+UBER *TRIP,Transport
+BOLT.EU RIDE,Transport
+OLA CABS,Transport
+NATIONAL EXPRESS,Transport
+16-25 RAILCARD,Transport
+CLAUDE.AI SUBSCRIPTION,Subscriptions
+OPENAI *CHATGPT SUBSCR,Subscriptions
+SPOTIFY P1A2B3,Subscriptions
+NETFLIX.COM,Subscriptions
+AMAZON PRIME*2K4,Subscriptions
+GOOGLE ONE,Subscriptions
+APPLE.COM/BILL,Subscriptions
+WHSMITH EXETER,Study & stationery
+WATERSTONES,Study & stationery
+RYMAN STATIONERY,Study & stationery
+UNIVERSITY PRINT CREDIT,Study & stationery
+PRIMARK EXETER,Clothing
+NEW LOOK 221,Clothing
+H&M,Clothing
+SPORTS DIRECT,Clothing
+UNIQLO,Clothing
+MYNTRA,Clothing
+WESTSIDE,Clothing
+TK MAXX,Household
+ODEON CINEMAS,Entertainment
+VUE EXETER,Entertainment
+STEAM PURCHASE,Entertainment
+BABBACOMBE CLIFF RAILWAY,Entertainment
+PREMIER INN,Travel
+AIRBNB * HM2K,Travel
+BOOKING.COM HOTEL,Travel
+CARD FACTORY GIFT SHOP,Gifts
+UKVI VISA APPLICATION,Visa & immigration
+IHS PAYMENT,Visa & immigration
+VFS GLOBAL,Visa & immigration
+TB TEST CLINIC,Visa & immigration
+UNIVERSITY OF EXETER TUITION,Tuition
+BRITISH AIRWAYS,Flights
+AIR INDIA,Flights
+EMIRATES AIRLINE,Flights
+TENANCY DEPOSIT,Deposits
+CROMA ELECTRONICS,Electronics
+AMZNMKTPLACE,Others
+PAYPAL *EBAY,Others

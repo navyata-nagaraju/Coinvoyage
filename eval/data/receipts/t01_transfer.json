@@ -1,0 +1,11 @@
+{
+ "doc_type": "transfer",
+ "date": "2026-07-24",
+ "transfer": {
+  "sent_amount": 1000000,
+  "sent_currency": "INR",
+  "received_amount": 7781.5,
+  "received_currency": "GBP",
+  "fees": 990
+ }
+}

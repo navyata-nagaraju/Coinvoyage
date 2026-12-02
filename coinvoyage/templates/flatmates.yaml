@@ -1,0 +1,11 @@
+name: Flatmates
+description: Sharing a home and splitting bills with other people.
+local_currency: GBP
+home_currency: GBP
+merchant_files: [merchants_uk.yaml]
+categories: [Groceries, Eating out, Rent, Bills & utilities, Household, Personal care, Transport,
+             Subscriptions, Entertainment, Others]
+budgets:
+  Groceries: 180
+  Bills & utilities: 80
+  Household: 25

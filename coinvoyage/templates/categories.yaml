@@ -1,0 +1,28 @@
+# The standard list of categories every template picks from.
+# "kind" is everyday (regular living costs) or one_off (big costs that
+# should not distort your monthly averages).
+categories:
+  - {name: Groceries, kind: everyday}
+  - {name: Eating out, kind: everyday}
+  - {name: Rent, kind: everyday}
+  - {name: Bills & utilities, kind: everyday}
+  - {name: Laundry, kind: everyday}
+  - {name: Household, kind: everyday}
+  - {name: Personal care, kind: everyday}
+  - {name: Health, kind: everyday}
+  - {name: Phone & internet, kind: everyday}
+  - {name: Transport, kind: everyday}
+  - {name: Subscriptions, kind: everyday}
+  - {name: Study & stationery, kind: everyday}
+  - {name: Clothing, kind: everyday}
+  - {name: Entertainment, kind: everyday}
+  - {name: Travel, kind: everyday}
+  - {name: Gifts, kind: everyday}
+  - {name: Others, kind: everyday}
+  - {name: Visa & immigration, kind: one_off}
+  - {name: Tuition, kind: one_off}
+  - {name: Flights, kind: one_off}
+  - {name: Deposits, kind: one_off}
+  - {name: Settling in, kind: one_off}
+  - {name: Electronics, kind: one_off}
+  - {name: Moving costs, kind: one_off}

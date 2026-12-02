@@ -1,0 +1,9 @@
+Pick the best spending category for this expense.
+
+Categories: {categories}
+Shop: {merchant}
+Description: {description}
+Items: {items}
+
+Return JSON only: {{"category": "one of the categories exactly as written", "confidence": 0.0 to 1.0}}
+Use a low confidence if the shop sells many kinds of things (for example Amazon) and there are no items.
