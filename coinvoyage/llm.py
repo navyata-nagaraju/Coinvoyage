@@ -36,7 +36,8 @@ class GeminiClient:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY", "")
         self.model = model or os.getenv("GEMINI_MODEL", "gemini-flash-latest")
         self.timeout = timeout
-        backups = os.getenv("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash-lite")
+        backups = os.getenv("GEMINI_FALLBACK_MODELS",
+                            "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.1-flash-lite,gemini-3.8-flash")
         self.fallback_models = [m.strip() for m in backups.split(",") if m.strip()]
         if not self.api_key:
             raise RuntimeError("Set GEMINI_API_KEY in your .env file to use the AI features.")
@@ -47,7 +48,7 @@ class GeminiClient:
         models = [self.model] + [m for m in self.fallback_models if m != self.model]
         last = ""
         for model in models:
-            for wait in (0, 2, 5):
+            for wait in (0, 3):
                 if wait:
                     time.sleep(wait)
                 r = requests.post(API_URL.format(model=model), json=body, timeout=self.timeout,
@@ -55,6 +56,10 @@ class GeminiClient:
                 if r.ok:
                     return r.json()
                 last = f"Gemini API error {r.status_code} ({model}): {r.text[:300]}"
+                if r.status_code in (400, 404):     # this model isn't available to the key: try the next one
+                    if "not found" in r.text.lower() or r.status_code == 404:
+                        break
+                    raise RuntimeError(last)
                 if r.status_code not in (429, 500, 503):
                     raise RuntimeError(last)
         raise RuntimeError(last)
