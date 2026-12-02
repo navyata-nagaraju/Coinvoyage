@@ -292,6 +292,12 @@ def create_app(db_path: str | None = None, llm="auto", fx=None) -> Flask:
         buf.seek(0)
         return send_file(buf, as_attachment=True, download_name="coinvoyage_export.xlsx")
 
+    @app.errorhandler(Exception)
+    def on_error(e):
+        # Send the real reason to the page, so problems are easy to report and fix.
+        app.logger.exception(e)
+        return jsonify({"error": f"{type(e).__name__}: {e}"}), 500
+
     app.ledger = ledger
     app.agent = agent
     return app

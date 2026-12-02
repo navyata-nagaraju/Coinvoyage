@@ -72,8 +72,7 @@ TOOLS = [
      "parameters": {"type": "object", "properties": {"month": {"type": "string", "description": "YYYY-MM"}}}},
     {"name": "upcoming_payments", "description": "Payments due in the next N days.",
      "parameters": {"type": "object", "properties": {"days": {"type": "integer"}}}},
-    {"name": "money_owed", "description": "Who owes the user money and whom the user owes.",
-     "parameters": {"type": "object", "properties": {}}},
+    {"name": "money_owed", "description": "Who owes the user money and whom the user owes."},
     {"name": "set_budget", "description": "Set the monthly budget for a category.",
      "parameters": {"type": "object", "properties": {
          "category": {"type": "string"}, "monthly_amount": {"type": "number"}},
@@ -164,7 +163,11 @@ class Agent:
         contents = [{"role": "user", "parts": [{"text": message}]}]
         trace = []
         for _ in range(MAX_TOOL_STEPS):
-            reply = self.llm.chat_with_tools(system, contents, TOOLS)
+            try:
+                reply = self.llm.chat_with_tools(system, contents, TOOLS)
+            except Exception as e:      # show the real reason in the chat instead of a blank server error
+                trace.append({"step": "error", "detail": str(e)})
+                return AgentResult(f"The AI service returned an error: {e}", trace, True)
             contents.append(reply)
             calls = [p["functionCall"] for p in reply["parts"] if "functionCall" in p]
             if not calls:
