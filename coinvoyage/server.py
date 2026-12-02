@@ -294,6 +294,9 @@ def create_app(db_path: str | None = None, llm="auto", fx=None) -> Flask:
 
     @app.errorhandler(Exception)
     def on_error(e):
+        from werkzeug.exceptions import HTTPException
+        if isinstance(e, HTTPException):        # 404s and similar keep their normal status
+            return e
         # Send the real reason to the page, so problems are easy to report and fix.
         app.logger.exception(e)
         return jsonify({"error": f"{type(e).__name__}: {e}"}), 500
